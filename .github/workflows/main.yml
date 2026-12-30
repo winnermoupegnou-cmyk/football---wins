@@ -19,7 +19,9 @@ jobs:
           sed -i 's/^android.minapi.*/android.minapi = 24/' buildozer.spec
           sed -i 's/^android.ndk.*/android.ndk = 25b/' buildozer.spec
           sed -i 's/^android.sdk.*/android.sdk = 34/' buildozer.spec
-          grep -q '^android.build_tools_version' buildozer.spec || echo 'android.build_tools_version = 34.0.0' >> buildozer.spec
+          sed -i '/^android.build_tools_version/d' buildozer.spec
+          sed -i '/^\[app\]/a android.build_tools_version = 34.0.0' buildozer.spec
+          grep -A2 '^\[app\]' buildozer.spec
           grep android buildozer.spec
       - name: Compiler l'APK
         run: |
