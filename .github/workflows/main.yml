@@ -20,9 +20,10 @@ jobs:
           sed -i 's/^android.ndk.*/android.ndk = 25b/' buildozer.spec
           sed -i 's/^android.sdk.*/android.sdk = 34/' buildozer.spec
           sed -i '/^android.build_tools_version/d' buildozer.spec
-          sed -i '/^\[app\]/a android.build_tools_version = 34.0.0' buildozer.spec
-          sed -i 's/^requirements.*/requirements = python3,pygame==2.5.2/' buildozer.spec
-          grep -E 'android|requirements' buildozer.spec
+          sed -i '/^p4a.branch/d' buildozer.spec
+          sed -i '/^\[app\]/a android.build_tools_version = 34.0.0\np4a.branch = v2024.01.21' buildozer.spec
+          sed -i 's/^requirements.*/requirements = python3,pygame/' buildozer.spec
+          grep -E 'android|requirements|p4a' buildozer.spec
       - name: Compiler l'APK
         run: |
           export JAVA_HOME=/usr/lib/jvm/java-11-openjdk-amd64
