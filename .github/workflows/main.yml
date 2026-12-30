@@ -15,14 +15,14 @@ jobs:
           pip install "buildozer==1.5.0" "cython==0.29.33"
       - name: Corriger les versions Android
         run: |
-          sed -i 's/^android.api.*/android.api = 34/' buildozer.spec
-          sed -i 's/^android.minapi.*/android.minapi = 24/' buildozer.spec
-          sed -i 's/^android.ndk.*/android.ndk = 25b/' buildozer.spec
-          sed -i 's/^android.sdk.*/android.sdk = 34/' buildozer.spec
+          sed -i -E 's/^#?[[:space:]]*android\.api[[:space:]]*=.*/android.api = 33/' buildozer.spec
+          sed -i -E 's/^#?[[:space:]]*android\.minapi[[:space:]]*=.*/android.minapi = 24/' buildozer.spec
+          sed -i -E 's/^#?[[:space:]]*android\.ndk[[:space:]]*=.*/android.ndk = 25b/' buildozer.spec
+          sed -i -E 's/^#?[[:space:]]*android\.sdk[[:space:]]*=.*/android.sdk = 33/' buildozer.spec
           sed -i '/^android.build_tools_version/d' buildozer.spec
           sed -i '/^p4a.branch/d' buildozer.spec
-          sed -i '/^\[app\]/a android.build_tools_version = 34.0.0\np4a.branch = v2024.01.21' buildozer.spec
-          sed -i 's/^requirements.*/requirements = python3,pygame/' buildozer.spec
+          sed -i '/^\[app\]/a android.build_tools_version = 33.0.2\np4a.branch = v2024.01.21' buildozer.spec
+          sed -i -E 's/^#?[[:space:]]*requirements[[:space:]]*=.*/requirements = python3,cython==0.29.36,pygame==2.5.2/' buildozer.spec
           grep -E 'android|requirements|p4a' buildozer.spec
       - name: Compiler l'APK
         run: |
